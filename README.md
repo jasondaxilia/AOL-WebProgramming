@@ -27,15 +27,16 @@ This is an example of how you may give instructions on setting up your project l
 To get a local copy up and running follow these simple example steps.
 
 ## Tampilan, Struktur, Model, Routes, Database, Controller
-* Model > Terdapat 2 model yang digunakan yaitu Donasi.php dan Artikle.php
-  ![gambar](https://github.com/user-attachments/assets/33169d7e-7670-477b-b6d7-eebec2fba382)
-  ![gambar](https://github.com/user-attachments/assets/0f0e215e-725c-4cb0-ac67-8c83fdd09c9e)
+* Model > Terdapat 2 model yang digunakan yaitu **Donasi.php** dan **Artikle.php**
+  ![gambar](https://github.com/user-attachments/assets/627da9ac-3191-496f-9b4a-2dce845814a2)
+  ![gambar](https://github.com/user-attachments/assets/df9b2896-1c11-4bde-be6d-3bdfa6af3acd)
 
-* Routes > Terdapat 2 route yang digunakan yaitu Route Index yang menampilkan halaman utama, dan Route Donasi yang memproses serta menyimpan data donasi ke database
-  ![gambar](https://github.com/user-attachments/assets/9a6b046f-c1d0-4da0-b382-1a12cf9b49da)
+* Routes > Terdapat 3 route yang digunakan yaitu **Route Index** yang menampilkan halaman utama, **Route Donasi** yang memproses serta menyimpan data donasi ke database dan **Route Artikel** memenampilkan detail artikel berdasarkan ID yang diberikan.
+  ![gambar](https://github.com/user-attachments/assets/a3cfd166-4c4a-46a4-aabf-3c923f6afe6a)
 
-* Controller >
-  
+* Controller > Terdapat 3 fungsi pada HomeController yaitu **donationStore** untuk menyimpan juga memproses data donasi setelah melakukan validasi (tipe donasi Domestik/Internasional), **showArtikel** untuk menampilkan detail artikel berdasarkan ID , dan **index** untuk menampilkan halaman utama
+  ![gambar](https://github.com/user-attachments/assets/11333845-0e37-4550-a3a5-ae4e69fb1fd1)
+
   
 * Database > 
   ![gambar](https://github.com/user-attachments/assets/fd3fabf9-bb8a-470e-b2a8-95fa68a47f41)
