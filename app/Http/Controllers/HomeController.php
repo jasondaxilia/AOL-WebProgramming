@@ -25,6 +25,13 @@ class HomeController extends Controller
             'tipedonasis' => $request->input('tipedonasis'),
         ]);
 
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Thank you for your donation!',
+            ]);
+        }
+
         return redirect()->back()->with('success', 'Donasi berhasil disimpan!');
     }
 
@@ -35,14 +42,17 @@ class HomeController extends Controller
         return view('showArtikel', data: compact('artikel'));
     }
 
-    public function index()
+    public function index(Request $request)
     {
+        $artikels = Artikel::latest()->paginate(3);
+
+        if ($request->ajax()) {
+            return view('partials.artikels', compact('artikels'))->render();
+        }
 
         $totalDomestic = Donasi::where('tipedonasis', 'Domestic')->sum('totaldonasis');
         $totalInternational = Donasi::where('tipedonasis', 'International')->sum('totaldonasis');
         $totalDonation = Donasi::selectRaw('tipedonasis,SUM(totaldonasis) as total_ammount')->groupBy('tipedonasis')->get();
-
-        $artikels = Artikel::latest()->paginate(3);
 
         return view('Home', data: compact('totalDomestic', 'totalInternational', 'totalDonation', 'artikels'));
     }

@@ -18,17 +18,16 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg m-0 py-0">
-        <div class="navbar container-fluid full-width fixed-top px-4"
-            style="border-bottom: 2px solid black; background-color: white ; height: 100px;">
-            <a id="logo" onClick="window.location.reload();" class="navbar-brand">
-                <img src="{{ asset('img/Logo.png') }}" alt="LogoZeroHunger" width="200px">
+    <nav class="navbar navbar-expand-lg fixed-top site-navbar px-lg-4">
+        <div class="container-fluid">
+            <a id="logo" href="{{ url('/') }}" class="navbar-brand">
+                <img src="{{ asset('img/Logo.png') }}" alt="LogoZeroHunger">
             </a>
-            <ul class="navbar-nav h3 ">
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/') }}">Back To Home</a>
-                </li>
-            </ul>
+            <div class="ms-auto">
+                <a class="nav-link nav-donate-cta d-inline-flex align-items-center" href="{{ url('/') }}">
+                    <i class="fa-solid fa-arrow-left me-2"></i> Back To Home
+                </a>
+            </div>
         </div>
     </nav>
 
@@ -36,27 +35,48 @@
         @yield('container')
     </div>
 
-    <footer class="d-flex mt-4">
-        <div class="container-fluid d-flex justify-content-center" style="background-color: #D3A029">
-            <div class="row justify-content-center" style="padding: 0">
-                <div class="col align-items-center justify-content-center my-5">
-                    <div class="d-flex justify-content-center">
-                        <img src="{{ asset('img/LogoPutih.png') }}" alt="" width="250px">
-                    </div>
-                    <div class="icon-container mt-1 d-flex justify-content-center">
-                        <a href="https://www.facebook.com/" class="icon"><img
-                                src="{{ asset('img/facebookLogo.png') }}" alt="" width="50px"></a>
-                        <a href="https://www.x.com/" class="icon"><img src="{{ asset('img/twitterLogo.png') }}"
-                                alt="" width="50px"></a>
-                        <a href="https://www.instagram.com/" class="icon"><img
-                                src="{{ asset('img/instagramLogo.png') }}" alt="" width="50px"></a>
-                        <a href="https://www.youtube.com/" class="icon"><img src="{{ asset('img/youtubeLogo.png') }}"
-                                alt="" width="50px"></a>
-                    </div>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4 align-items-start justify-content-between">
+                <div class="col-lg-5">
+                    <img src="{{ asset('img/LogoPutih.png') }}" alt="ZeroHunger" width="210px" class="mb-3">
+                    <p class="footer-tagline mb-0">
+                        Together we can build a world without hunger — empowering communities with nutritious food and sustainable agriculture aligned with SDG 2.
+                    </p>
                 </div>
-                <div class="mx-auto d-flex justify-content-center" style="color: white">
-                    © 2024 ZeroHunger. All Rights Reserved.
+                <div class="col-6 col-lg-3">
+                    <div class="footer-heading">Navigation</div>
+                    <ul class="footer-links">
+                        <li><a href="{{ url('/#home') }}"><i class="fa-solid fa-angle-right fa-xs"></i> Home</a></li>
+                        <li><a href="{{ url('/#donate') }}"><i class="fa-solid fa-angle-right fa-xs"></i> Donate!</a></li>
+                        <li><a href="{{ url('/#artikel') }}"><i class="fa-solid fa-angle-right fa-xs"></i> News &amp; Articles</a></li>
+                        <li><a href="{{ url('/#aboutus') }}"><i class="fa-solid fa-angle-right fa-xs"></i> About Us</a></li>
+                    </ul>
                 </div>
+                <div class="col-6 col-lg-4">
+                    <div class="footer-heading">Connect With Us</div>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook">
+                            <img src="{{ asset('img/facebookLogo.png') }}" alt="Facebook">
+                        </a>
+                        <a href="https://www.x.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="X (Twitter)">
+                            <img src="{{ asset('img/twitterLogo.png') }}" alt="X">
+                        </a>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">
+                            <img src="{{ asset('img/instagramLogo.png') }}" alt="Instagram">
+                        </a>
+                        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="YouTube">
+                            <img src="{{ asset('img/youtubeLogo.png') }}" alt="YouTube">
+                        </a>
+                    </div>
+                    <p class="small mb-0" style="color: rgba(255, 255, 255, 0.85);">
+                        100% of every donation goes directly to help communities in need.
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+                <span>© 2024 ZeroHunger. All Rights Reserved.</span>
+                <span><i class="fa-solid fa-heart me-1"></i> SDG 2: Zero Hunger</span>
             </div>
         </div>
     </footer>
